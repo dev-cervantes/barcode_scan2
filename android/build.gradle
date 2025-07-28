@@ -2,10 +2,10 @@ group 'de.mintware.barcode_scan'
 version '1.0-SNAPSHOT'
 
 buildscript {
-    ext.kotlin_version = '1.7.21'
-    ext.protobuf_version = '0.8.18'
-    ext.protocVersion = '3.11.0'
-    ext.javaliteVersion = '3.11.0'
+    ext.kotlin_version = '1.9.0'
+    ext.protobuf_version = '0.9.5'
+    ext.protocVersion = '3.21.7'
+    ext.javaliteVersion = '3.21.7'
     repositories {
         google()
         mavenCentral()
@@ -32,7 +32,7 @@ apply plugin: 'com.google.protobuf'
 android {
     namespace "de.mintware.barcode_scan"
     
-    compileSdkVersion 31
+    compileSdkVersion 33
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -52,14 +52,10 @@ android {
 protobuf {
     // Configure the protoc executable
     protoc {
-        if (osdetector.os == "osx") {
-            artifact = "com.google.protobuf:protoc:$protocVersion:osx-x86_64"
-        } else {
-            artifact = "com.google.protobuf:protoc:$protocVersion"
-        }
+        artifact = "com.google.protobuf:protoc:$protocVersion"
     }
     generateProtoTasks {
-        all().each { task ->
+        all().configureEach { task ->
             task.builtins {
                 java { option 'lite' }
             }
